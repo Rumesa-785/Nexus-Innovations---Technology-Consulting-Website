@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Innovations - Bridging Ideas with Intelligent Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #0A2463;
+            --secondary: #00E5FF;
+            --accent: #F5F7FA;
+            --text: #333333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.25rem;
+        }
+
+        .section-title span {
+            color: var(--secondary);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .logo-sub {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a3a8a 100%);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.2;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background-color: var(--accent);
+            padding: 2rem 0;
+        }
+
+        .trust-bar-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .trust-item {
+            font-weight: 600;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        /* Services Overview */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Differentiator Section */
+        .differentiator {
+            background-color: var(--accent);
+        }
+
+        .differentiator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .differentiator-content h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .differentiator-list {
+            margin-top: 1.5rem;
+        }
+
+        .differentiator-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .differentiator-list i {
+            color: var(--secondary);
+            margin-right: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .differentiator-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Testimonial */
+        .testimonial {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-content {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-content::before,
+        .testimonial-content::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--secondary);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .testimonial-content::before {
+            top: -1rem;
+            left: -2rem;
+        }
+
+        .testimonial-content::after {
+            bottom: -2rem;
+            right: -2rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            color: var(--secondary);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a3a8a 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo .logo-main {
+            color: var(--white);
+        }
+
+        .footer-logo .logo-sub {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-heading {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Services Page Styles */
+        .service-detail {
+            margin-bottom: 4rem;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .service-header .service-icon {
+            margin-right: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .features-list {
+            margin: 1.5rem 0;
+        }
+
+        .features-list li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .features-list i {
+            color: var(--secondary);
+            margin-right: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pricing-table th,
+        .pricing-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--accent);
+        }
+
+        .pricing-table th {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .pricing-table tr:nth-child(even) {
+            background-color: var(--accent);
+        }
+
+        .pricing-table .highlight {
+            background-color: rgba(0, 229, 255, 0.1);
+        }
+
+        /* About Page Styles */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .mission, .vision {
+            padding: 2rem;
+            background-color: var(--accent);
+            border-radius: 8px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .value-icon i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .team-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-name {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Contact Page Styles */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-details li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-details i {
+            color: var(--secondary);
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.2);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #2ecc71;
+            color: white;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .differentiator-container,
+            .mission-vision,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .differentiator-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background-color: var(--white);
+                width: 80%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-bg {
+                width: 100%;
+                opacity: 0.1;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .trust-bar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .service-card {
+                padding: 1.5rem;
+            }
+            
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .service-header .service-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Nexus</span>
+                <span class="logo-sub">Innovations</span>
+            </a>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Homepage Content -->
+        <section id="homepage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content fade-in">
+                        <h1>Empower Your Business with AI-Driven Solutions</h1>
+                        <p>Bridging Ideas with Intelligent Solutions - We transform your business through cutting-edge technology and strategic innovation.</p>
+                        <div class="hero-buttons">
+                            <a href="#services" class="btn btn-primary page-link" data-page="services">Our Services</a>
+                            <a href="#contact" class="btn btn-secondary page-link" data-page="contact">Get a Free Consultation</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-bg"></div>
+            </section>
+
+            <!-- Trust Bar -->
+            <section class="trust-bar">
+                <div class="container trust-bar-container">
+                    <div class="trust-item">FinTrust Corp</div>
+                    <div class="trust-item">HealthLogix</div>
+                    <div class="trust-item">Global Chain Co.</div>
+                    <div class="trust-item">SecureNet Systems</div>
+                    <div class="trust-item">MediTech Solutions</div>
+                </div>
+            </section>
+
+            <!-- Services Overview -->
+            <section class="section" id="services-overview">
+                <div class="container">
+                    <h2 class="section-title">Our <span>Services</span></h2>
+                    <div class="services-grid">
+                        <div class="service-card fade-in">
+                            <div class="service-icon">
+                                <i>AI</i>
+                            </div>
+                            <h3>AI Integration</h3>
+                            <p>Transform your operations with intelligent automation, predictive analytics, and machine learning solutions tailored to your business needs.</p>
+                            <a href="#services" class="btn btn-primary page-link" data-page="services">Learn More</a>
+                        </div>
+                        <div class="service-card fade-in">
+                            <div class="service-icon">
+                                <i>DEV</i>
+                            </div>
+                            <h3>Software Development</h3>
+                            <p>Custom-built applications and systems designed to streamline processes, enhance productivity, and drive your digital transformation.</p>
+                            <a href="#services" class="btn btn-primary page-link" data-page="services">Learn More</a>
+                        </div>
+                        <div class="service-card fade-in">
+                            <div class="service-icon">
+                                <i>STRAT</i>
+                            </div>
+                            <h3>Digital Strategy</h3>
+                            <p>Comprehensive roadmaps and implementation plans to future-proof your business in an increasingly digital marketplace.</p>
+                            <a href="#services" class="btn btn-primary page-link" data-page="services">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Differentiator Section -->
+            <section class="section differentiator">
+                <div class="container differentiator-container">
+                    <div class="differentiator-content fade-in">
+                        <h2>Why Nexus Innovations Stands Out</h2>
+                        <p>In a crowded marketplace of technology consultants, we deliver tangible results through our unique approach to digital transformation.</p>
+                        <ul class="differentiator-list">
+                            <li>
+                                <i>✓</i>
+                                <div>
+                                    <h4>Proven Methodologies</h4>
+                                    <p>Our structured frameworks ensure consistent delivery and measurable outcomes for every project.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i>✓</i>
+                                <div>
+                                    <h4>Industry-Specific Expertise</h4>
+                                    <p>Deep domain knowledge in finance, healthcare, and logistics enables us to deliver context-aware solutions.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i>✓</i>
+                                <div>
+                                    <h4>End-to-End Partnership</h4>
+                                    <p>We become an extension of your team, providing support from strategy through implementation and beyond.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="differentiator-image fade-in">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Team collaboration at Nexus Innovations">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonial -->
+            <section class="section">
+                <div class="container">
+                    <div class="testimonial fade-in">
+                        <div class="testimonial-content">
+                            Nexus Innovations transformed our logistics operations with their AI-powered predictive analytics. Their solutions reduced our operational costs by 23% and improved delivery accuracy by 18% within the first six months.
+                        </div>
+                        <div class="testimonial-author">Sarah Johnson</div>
+                        <div class="testimonial-role">COO, Global Chain Co.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="section cta">
+                <div class="container">
+                    <h2 class="fade-in">Ready to Transform Your Business?</h2>
+                    <p class="fade-in">Schedule a complimentary strategy session with our experts to explore how Nexus Innovations can drive your digital transformation.</p>
+                    <a href="#contact" class="btn btn-primary fade-in page-link" data-page="contact">Schedule Your Strategy Session</a>
+                </div>
+            </section>
+        </section>
+
+        <!-- Services Page Content -->
+        <section id="services" class="page">
+            <div class="section">
+                <div class="container">
+                    <h2 class="section-title">Our <span>Services</span></h2>
+                    
+                    <div class="service-detail">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i>AI</i>
+                            </div>
+                            <div>
+                                <h3>AI Integration</h3>
+                                <p>Leverage the power of artificial intelligence to transform your business operations, enhance decision-making, and create new opportunities for growth.</p>
+                            </div>
+                        </div>
+                        
+                        <h4>Key Features</h4>
+                        <ul class="features-list">
+                            <li><i>✓</i> Predictive Analytics & Forecasting</li>
+                            <li><i>✓</i> Natural Language Processing</li>
+                            <li><i>✓</i> Computer Vision Solutions</li>
+                            <li><i>✓</i> Intelligent Process Automation</li>
+                        </ul>
+                        
+                        <h4>Service Tiers</h4>
+                        <table class="pricing-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Basic</th>
+                                    <th>Pro</th>
+                                    <th>Enterprise</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>AI Strategy Consultation</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td>Custom Model Development</td>
+                                    <td>-</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td>Integration Support</td>
+                                    <td>Limited</td>
+                                    <td>Standard</td>
+                                    <td>Comprehensive</td>
+                                </tr>
+                                <tr>
+                                    <td>Ongoing Optimization</td>
+                                    <td>-</td>
+                                    <td>Quarterly</td>
+                                    <td>Monthly</td>
+                                </tr>
+                                <tr>
+                                    <td>Dedicated Support</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>✓</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="service-detail">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i>DEV</i>
+                            </div>
+                            <div>
+                                <h3>Software Development</h3>
+                                <p>Custom software solutions designed to address your unique business challenges, streamline operations, and create competitive advantages.</p>
+                            </div>
+                        </div>
+                        
+                        <h4>Key Features</h4>
+                        <ul class="features-list">
+                            <li><i>✓</i> Web & Mobile Application Development</li>
+                            <li><i>✓</i> Cloud-Native Architecture</li>
+                            <li><i>✓</i> API Development & Integration</li>
+                            <li><i>✓</i> DevOps & Continuous Deployment</li>
+                        </ul>
+                        
+                        <h4>Service Tiers</h4>
+                        <table class="pricing-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Basic</th>
+                                    <th>Pro</th>
+                                    <th>Enterprise</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Requirements Analysis</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td>UI/UX Design</td>
+                                    <td>Basic</td>
+                                    <td>Standard</td>
+                                    <td>Premium</td>
+                                </tr>
+                                <tr>
+                                    <td>Development Timeline</td>
+                                    <td>8-12 weeks</td>
+                                    <td>6-10 weeks</td>
+                                    <td>4-8 weeks</td>
+                                </tr>
+                                <tr>
+                                    <td>Testing & QA</td>
+                                    <td>Basic</td>
+                                    <td>Comprehensive</td>
+                                    <td>Enterprise-grade</td>
+                                </tr>
+                                <tr>
+                                    <td>Post-launch Support</td>
+                                    <td>30 days</td>
+                                    <td>90 days</td>
+                                    <td>1 year</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="service-detail">
+                        <div class="service-header">
+                            <div class="service-icon">
+                                <i>STRAT</i>
+                            </div>
+                            <div>
+                                <h3>Digital Strategy</h3>
+                                <p>Comprehensive digital transformation roadmaps that align technology initiatives with business objectives to drive growth and innovation.</p>
+                            </div>
+                        </div>
+                        
+                        <h4>Key Features</h4>
+                        <ul class="features-list">
+                            <li><i>✓</i> Digital Maturity Assessment</li>
+                            <li><i>✓</i> Technology Roadmapping</li>
+                            <li><i>✓</i> Change Management Planning</li>
+                            <li><i>✓</i> ROI Analysis & KPIs</li>
+                        </ul>
+                        
+                        <h4>Service Tiers</h4>
+                        <table class="pricing-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Basic</th>
+                                    <th>Pro</th>
+                                    <th>Enterprise</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Current State Analysis</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td>Future State Vision</td>
+                                    <td>High-level</td>
+                                    <td>Detailed</td>
+                                    <td>Comprehensive</td>
+                                </tr>
+                                <tr>
+                                    <td>Implementation Roadmap</td>
+                                    <td>12 months</td>
+                                    <td>24 months</td>
+                                    <td>36 months</td>
+                                </tr>
+                                <tr>
+                                    <td>Stakeholder Workshops</td>
+                                    <td>2 sessions</td>
+                                    <td>4 sessions</td>
+                                    <td>8 sessions</td>
+                                </tr>
+                                <tr>
+                                    <td>Ongoing Strategy Reviews</td>
+                                    <td>-</td>
+                                    <td>Bi-annual</td>
+                                    <td>Quarterly</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page Content -->
+        <section id="about" class="page">
+            <div class="section">
+                <div class="container">
+                    <h2 class="section-title">About <span>Us</span></h2>
+                    
+                    <div class="mission-vision">
+                        <div class="mission">
+                            <h3>Our Mission</h3>
+                            <p>To empower businesses with intelligent technology solutions that drive growth, efficiency, and competitive advantage in an increasingly digital world.</p>
+                        </div>
+                        <div class="vision">
+                            <h3>Our Vision</h3>
+                            <p>To be the leading partner for mid-sized businesses seeking to harness the power of technology for transformative change and sustainable success.</p>
+                        </div>
+                    </div>
+                    
+                    <h2 class="section-title">Our <span>Values</span></h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i>I</i>
+                            </div>
+                            <h3>Innovation</h3>
+                            <p>We constantly explore emerging technologies and methodologies to deliver cutting-edge solutions that keep our clients ahead of the curve.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i>I</i>
+                            </div>
+                            <h3>Integrity</h3>
+                            <p>We build trust through transparency, honesty, and ethical practices in all our client relationships and business operations.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i>C</i>
+                            </div>
+                            <h3>Client-Centricity</h3>
+                            <p>Our clients' success is our success. We listen deeply, understand thoroughly, and deliver solutions that exceed expectations.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i>E</i>
+                            </div>
+                            <h3>Excellence</h3>
+                            <p>We are committed to the highest standards of quality in everything we do, from strategy to implementation and support.</p>
+                        </div>
+                    </div>
+                    
+                    <h2 class="section-title">Our <span>Team</span></h2>
+                    <div class="team-grid">
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Alexandra Chen" class="team-image">
+                            <div class="team-info">
+                                <h3 class="team-name">Alexandra Chen</h3>
+                                <p class="team-role">Founder & CEO</p>
+                                <p class="team-bio">With over 15 years in technology consulting, Alexandra founded Nexus Innovations to bridge the gap between emerging technologies and practical business applications.</p>
+                                <a href="#" class="social-link">in</a>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Marcus Rodriguez" class="team-image">
+                            <div class="team-info">
+                                <h3 class="team-name">Marcus Rodriguez</h3>
+                                <p class="team-role">Chief Technology Officer</p>
+                                <p class="team-bio">Marcus brings deep expertise in AI systems and enterprise architecture, having previously led technology initiatives at Fortune 500 companies.</p>
+                                <a href="#" class="social-link">in</a>
+                            </div>
+                        </div>
+                        <div class="team-card">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sophia Williams" class="team-image">
+                            <div class="team-info">
+                                <h3 class="team-name">Sophia Williams</h3>
+                                <p class="team-role">Lead Consultant</p>
+                                <p class="team-bio">Sophia specializes in digital transformation strategies for healthcare and finance sectors, with a track record of delivering measurable ROI.</p>
+                                <a href="#" class="social-link">in</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page Content -->
+        <section id="contact" class="page">
+            <div class="section">
+                <div class="container">
+                    <h2 class="section-title">Contact <span>Us</span></h2>
+                    
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Get In Touch</h3>
+                            <p>Ready to transform your business with intelligent solutions? Reach out to our team for a free consultation.</p>
+                            
+                            <ul class="contact-details">
+                                <li>
+                                    <i>📍</i>
+                                    <div>
+                                        <strong>Address</strong><br>
+                                        123 Innovation Drive<br>
+                                        Tech Valley, CA 94025
+                                    </div>
+                                </li>
+                                <li>
+                                    <i>📞</i>
+                                    <div>
+                                        <strong>Phone</strong><br>
+                                        +1 (555) 123-4567
+                                    </div>
+                                </li>
+                                <li>
+                                    <i>✉️</i>
+                                    <div>
+                                        <strong>Email</strong><br>
+                                        info@nexusinnovations.com
+                                    </div>
+                                </li>
+                            </ul>
+                            
+                            <div class="map-placeholder">
+                                <p>Google Maps Integration - Office Location</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <h3>Send Us a Message</h3>
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" id="name" class="form-control" required>
+                                    <div class="error-message" id="nameError">Please enter your full name</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="company" class="form-label">Company</label>
+                                    <input type="text" id="company" class="form-control">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-control">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <select id="subject" class="form-control" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="quote">Service Quote</option>
+                                        <option value="support">Support</option>
+                                    </select>
+                                    <div class="error-message" id="subjectError">Please select a subject</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea id="message" class="form-control" rows="5" required></textarea>
+                                    <div class="error-message" id="messageError">Please enter your message</div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                                
+                                <div class="success-message" id="successMessage">
+                                    Thank you for your message! We'll get back to you soon.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div>
+                    <div class="footer-logo">
+                        <span class="logo-main">Nexus</span>
+                        <span class="logo-sub">Innovations</span>
+                    </div>
+                    <p>Bridging Ideas with Intelligent Solutions</p>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#homepage" class="page-link" data-page="homepage">Home</a></li>
+                        <li><a href="#services" class="page-link" data-page="services">Services</a></li>
+                        <li><a href="#about" class="page-link" data-page="about">About Us</a></li>
+                        <li><a href="#contact" class="page-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services" class="page-link" data-page="services">AI Integration</a></li>
+                        <li><a href="#services" class="page-link" data-page="services">Software Development</a></li>
+                        <li><a href="#services" class="page-link" data-page="services">Digital Strategy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Contact</h3>
+                    <ul class="footer-links">
+                        <li>123 Innovation Drive</li>
+                        <li>Tech Valley, CA 94025</li>
+                        <li>info@nexusinnovations.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Nexus Innovations. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Check on load and scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+
+        // Single Page Application Navigation
+        document.querySelectorAll('.page-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = e.target.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update URL hash
+                window.location.hash = targetPage;
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+                
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Handle initial page load based on URL hash
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.getElementById(hash).classList.add('active');
+            }
+        });
+
+        // Contact Form Validation
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Reset error messages
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            let isValid = true;
+            
+            // Validate name
+            const name = document.getElementById('name');
+            if (!name.value.trim()) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate subject
+            const subject = document.getElementById('subject');
+            if (!subject.value) {
+                document.getElementById('subjectError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate message
+            const message = document.getElementById('message');
+            if (!message.value.trim()) {
+                document.getElementById('messageError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
